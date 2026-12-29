@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gather</title>
+<meta name="description" content="A glass bowl is made in front of you, from the furnace to the table. Take hold of the time and run it either way.">
+<meta name="theme-color" content="#0a0706">
+<style>
+html,body{margin:0;height:100%;background:#0a0706;overflow:hidden;-webkit-tap-highlight-color:transparent}
+canvas{display:block;touch-action:none}
+/* shown at once, before anything has loaded: the film's first picture; it melts into the live one when the shop is lit. The still has more round it
+   than the page shows (scripts/still.mjs), and is laid at the live picture's own scale (src/making.js, aim), so that the one lies on the other: in a window narrower than 3:2 that camera sees more round it (--laid: where, and how large; src/ui.js has it too) */
+:root{--laid:50% 50%/auto min(160vh,max(94.6vw,min(91vh + 36.5vw,106.4vh + 23.7vw)))}
+@media (max-aspect-ratio:1/1){:root{--laid:50% 50%/max(62vh,min(147.6vw,67.1vw + 40.3vh,41vw + 60.3vh)) auto}}
+#wait{position:fixed;inset:0;display:grid;align-content:end;justify-items:center;gap:14px;padding-bottom:max(7vh,34px);color:#f6eee3;font:400 16px/1.4 "Iowan Old Style","Palatino Nova",Palatino,"Book Antiqua",Georgia,serif;-webkit-font-smoothing:antialiased;background:linear-gradient(0deg,#060506c0,#06050600 34%) 0 0/100% 100%,url(/still.jpg) var(--laid) no-repeat #0a0706;transition:opacity .6s ease;z-index:4;pointer-events:none}
+@media (max-aspect-ratio:1/1){#wait{background-image:linear-gradient(0deg,#060506c0,#06050600 34%),url(/still-tall.jpg)}}
+/* (a link that brings somebody's bowl opens on the hot glass over the table, before it has any colour: not on another bowl) */
+.sent #wait{background-image:linear-gradient(0deg,#060506c0,#06050600 34%),url(/still-sent.jpg)}
+@media (max-aspect-ratio:1/1){.sent #wait{background-image:linear-gradient(0deg,#060506c0,#06050600 34%),url(/still-sent-tall.jpg)}}
+#wait i{display:block;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle,#ffd48a,#e8691a 60%,#7a1f06);box-shadow:0 0 22px 6px #e8691a66;animation:ember 2.4s ease-in-out infinite}
+#wait span{text-shadow:0 1px 10px #000c;padding:0 40px;text-align:center;text-wrap:balance}
+/* how far it is: only shown where one has to wait (src/main.js) */
+#wait b{display:block;width:148px;height:1px;margin:-4px 0 2px;background:#f6eee3;transform:scaleX(0);transform-origin:left;opacity:0;transition:transform .35s linear,opacity .9s ease}
+#wait.slow b{opacity:.6}
+#wait.done{opacity:0}
+@keyframes ember{50%{transform:scale(1.35);box-shadow:0 0 34px 10px #ff9a3a88}}
+@media (prefers-reduced-motion:reduce){#wait i{animation:none}}
+</style>
+<script>if (/[?&]bowl=/.test(location.search)) document.documentElement.classList.add('sent');</script>
+</head>
+<body>
+<div id="wait"><i></i><span role="status">Lighting the furnace</span><b></b></div>
+<noscript><style>#wait i,#wait span,#wait b{display:none}</style><p style="position:fixed;z-index:5;left:0;right:0;bottom:4vh;text-align:center;color:#f6eee3;font:17px/1.5 Georgia,serif">A glass bowl, made from the furnace up. It is drawn live, and needs JavaScript.</p></noscript>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

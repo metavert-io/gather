@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gather</title>
+<meta name="description" content="A glowing glass bowl cools in front of you. Reheat it, and watch the colour come back.">
+<meta name="theme-color" content="#0a0706">
+<style>
+html,body{margin:0;height:100%;background:#0a0706;overflow:hidden}
+canvas{display:block;touch-action:none}
+/* shown at once, before anything has loaded: the film's opening picture (scripts/still.mjs), over the whole window */
+#wait{position:fixed;inset:0;display:grid;align-content:end;justify-items:center;gap:14px;padding-bottom:max(7vh,34px);color:#f6eee3;font:400 16px/1.4 "Iowan Old Style","Palatino Nova",Palatino,"Book Antiqua",Georgia,serif;-webkit-font-smoothing:antialiased;background:linear-gradient(0deg,#060506c0,#06050600 34%) 0 0/100% 100%,url(/still.jpg) 50% 50%/cover no-repeat #0a0706;transition:opacity .6s ease;z-index:4;pointer-events:none}
+@media (max-aspect-ratio:4/5){#wait{background-image:linear-gradient(0deg,#060506c0,#06050600 34%),url(/still-tall.jpg)}}
+#wait i{display:block;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle,#ffd48a,#e8691a 60%,#7a1f06);box-shadow:0 0 22px 6px #e8691a66;animation:ember 2.4s ease-in-out infinite}
+#wait span{text-shadow:0 1px 10px #000c}
+#wait.done{opacity:0}
+@keyframes ember{50%{transform:scale(1.35);box-shadow:0 0 34px 10px #ff9a3a88}}
+@media (prefers-reduced-motion:reduce){#wait i{animation:none}}
+</style>
+</head>
+<body>
+<div id="wait" role="status"><i></i><span>Lighting the furnace</span></div>
+<noscript><style>#wait i,#wait span{display:none}</style><p style="position:fixed;z-index:5;left:0;right:0;bottom:4vh;text-align:center;color:#f6eee3;font:17px/1.5 Georgia,serif">A glass bowl, just out of the fire. It is drawn live, and needs JavaScript.</p></noscript>
+<script type="module" src="./src/bowl.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+// The pictures on the page's choice of glass: each is the film's own bowl in that glass and that grain (web/src/offers.js), without white rods, on its stone in the morning sun, seen from above, for the button is round as well, and round it a ring in the glass's own colour, for a few spots of it do not tell orange from red. node scripts/swatches.mjs [--base http://127.0.0.1:4461/] [--size 144] [--only smoke,clear]
+import { mkdirSync } from 'node:fs';
+import sharp from 'sharp';
+import { browser } from './lib/browser.mjs';
+const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; }, base = arg('base', 'http://127.0.0.1:4461/'), size = +arg('size', 144), out = new URL('../web/public/glass/', import.meta.url).pathname; mkdirSync(out, { recursive: true });
+// (3.4 s into the shot no bar of the window throws its shadow on it. eye, look: m; fov: degrees: the rim just inside the round. All chosen by eye)
+// (ring: the mean of what lies on the bowl's side, crushed, wherever it is farthest from the clear one: a third of it)
+const raw = (p, w) => sharp(p).resize(w, w).removeAlpha().raw().toBuffer(), tint = (own, bare, w) => { const all = []; for (let y = 0; y < w; y++) for (let x = 0; x < w; x++) { const r = Math.hypot(x - w / 2, y - w / 2) / (w / 2); if (r < 0.5 || r > 0.9) continue; const i = 3 * (y * w + x), c = [own[i], own[i + 1], own[i + 2]]; all.push([bare ? Math.hypot(...c.map((v, k) => v - bare[i + k])) : 0, c]); } all.sort((a, b) => b[0] - a[0]); const l = all.slice(0, Math.round(all.length / 3)); return [0, 1, 2].map(k => Math.round(l.reduce((a, [, c]) => a + c[k], 0) / l.length)); };
+const AT = 3.4, FROM = { eye: [-0.025, 0.92, 0.206], look: [-0.025, 0.055, 0.046], fov: 10.6 }, B = await browser({ width: 432, height: 432, limit: 285 });
+try {
+  const t = await B.tab(`${base}dev.html?film=stone:1&spp=4`), [names, grains] = await t.run(`const { GLASS, GRAIN } = await import('/src/offers.js'); return [Object.keys(GLASS), Object.keys(GRAIN)];`); let all = 0; const rings = {}; let bare = null;
+  const only = arg('only', '').split(',').filter(Boolean); for (const n of only) if (!names.includes(n)) throw new Error(`no glass called '${n}'`);
+  names.sort((a, b) => (b === 'clear') - (a === 'clear')); grains.sort((a, b) => (b === 'crushed') - (a === 'crushed'));
+  for (const grain of grains) { await t.run(`const { asked, USUAL } = await import('/src/offers.js'); __gather.making.strew(asked({ ...USUAL, grain: ${JSON.stringify(grain)} }).strew); return 1;`);
+    for (const n of names) { if (only.length && !only.includes(n) && !(grain === 'crushed' && n === 'clear')) continue;
+      await t.run(`const { asked, USUAL } = await import('/src/offers.js'), a = asked({ ...USUAL, glass: ${JSON.stringify(n)} }), stone = __gather.making.shots.find(s => s.name === 'stone'); __gather.making.dye(a.dye); await __gather.see({ ...stone, colour: t => ({ ...stone.colour(t), canes: false }) }, ${AT}, ${JSON.stringify(FROM)});`);
+      const shot = Buffer.from((await t.send('Page.captureScreenshot', { format: 'png' })).data, 'base64'); if (grain === 'crushed') { const own = await raw(shot, size); if (n === 'clear') bare = own; rings[n] = tint(own, n === 'clear' ? null : bare, size); }
+      const wide = size * 0.062, ring = Buffer.from(`<svg width="${size}" height="${size}"><circle cx="${size / 2}" cy="${size / 2}" r="${(size - wide) / 2}" fill="none" stroke="rgb(${rings[n].join(',')})" stroke-width="${wide}"/></svg>`), { size: bytes } = await sharp(await sharp(shot).resize(size, size).toBuffer()).composite([{ input: ring }]).jpeg({ quality: 82, mozjpeg: true }).toFile(`${out}${n}-${grain}.jpg`); all += bytes; } console.log(grain, 'done'); }
+  console.log(`${Math.round(all / 1000)} kB in all; rings`, Object.entries(rings).map(([n, c]) => `${n} ${c.join('/')}`).join(', ')); if (t.errors.length) console.log(t.errors.length, 'errors', t.errors[0].slice(0, 300)); await t.close(); await B.close(0);
+} catch (e) { console.log(String(e?.stack ?? e).slice(0, 900)); await B.close(1); }

@@ -1,0 +1,16 @@
+// The way the second rod goes when it has been knocked off the bowl's foot, and the pad that the bowl is let down on: for the film (the pad itself stands in the oven, scenes/kiln.ts), and for what works out how the bowl then rolls (scripts/rolls.mjs). All of it is chosen.
+// TILT: how far the bowl's mouth is up while the rod holds it (radians); BEAT: how long the broken faces still hold each other after the crack, as rough as they fit (s): a picture and a half, so that one sees the knock do it. (It was a quarter of a second, and the bowl seemed to go of its own accord);
+// LEAVES: how far the rod's end is from the foot, t seconds after the crack, along the rod (m): a hair's breadth at once; then 2 mm, and the faces let go; and then it is drawn away, for by then the bowl lies on the paddle
+export const TILT = 0.1207, BEAT = 0.05;
+// (through its keys [t, [back, up, lean]] with no corner, and never past one of them: Fritsch and Carlson's slopes)
+function through(keys) { const n = keys.length, of = keys[0][1].map((_, c) => { const d = Array.from({ length: n - 1 }, (_, i) => (keys[i + 1][1][c] - keys[i][1][c]) / (keys[i + 1][0] - keys[i][0])); return keys.map((_, i) => (i === 0 || i === n - 1 || d[i - 1] * d[i] <= 0 ? 0 : 2 * d[i - 1] * d[i] / (d[i - 1] + d[i]))); });
+  return t => { if (t <= keys[0][0]) return [...keys[0][1]]; if (t >= keys[n - 1][0]) return [...keys[n - 1][1]]; let i = 0; while (keys[i + 1][0] < t) i++; const h = keys[i + 1][0] - keys[i][0], x = (t - keys[i][0]) / h, x2 = x * x, x3 = x2 * x; return keys[i][1].map((v, c) => (2 * x3 - 3 * x2 + 1) * v + (x3 - 2 * x2 + x) * h * of[c][i] + (3 * x2 - 2 * x3) * keys[i + 1][1][c] + (x3 - x2) * h * of[c][i + 1]); }; }
+const LOWERS = through([[0.30, [0.154, 0.073, -0.12]], [0.50, [0.156, 0.068, -0.12]], [0.95, [0.171, 0.036, -0.05]], [1.30, [0.179, 0.0085, 0.01]], [1.42, [0.180, 0.0075, 0.015]], [1.62, [0.200, 0.0075, 0.02]], [2.05, [0.480, 0.026, 0.05]], [2.45, [0.950, 0.060, 0.08]]]);
+const soft = x => { x = Math.min(Math.max(x, 0), 1); return x * x * (3 - 2 * x); };
+export const LEAVES = t => { const s = t - BEAT; return 0.0006 * soft(t / 0.03) + 0.0020 * soft(s / 0.10) + 0.9 * Math.max(s - 0.10, 0) ** 2; };
+// BOARD: the wooden paddle, which has been held under the foot since before the knock, takes the weight from the rod, lets the bowl down onto its foot and is drawn out from under it. (Left to itself this bowl comes up onto its foot all alone, for so much of its weight is in that: it would fall there.)
+// half: half as thick as it is (m); long: how much of it can meet the glass. at(t), t seconds after the crack: where the middle of its far end is: how far back from the place where the rim lay, how high over the pad's top (m), and how steeply it rises from there to its handle (radians)
+export const BOARD = { half: 0.008, long: 0.14, at: LOWERS };
+// PAD: thick: a sheet of white mineral fibre on the oven's floor (m), as scenes/layout.ts has it; firm: how hard it pushes back, Pa (rolls.mjs has the law: 12 kPa where it is pressed together by a tenth, 40 at a quarter: stiffer than a blanket of the same fibre, 4 to 6 kPa at a
+// tenth, and softer than the board, 100 and more); lost: how much of the push it keeps back as it rises again: it gives, and hardly springs
+export const PAD = { thick: 0.010, firm: 100000, lost: 3.6 };

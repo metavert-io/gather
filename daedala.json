@@ -1,0 +1,12 @@
+{
+  "$schema": "./node_modules/daedala/schema/daedala.schema.json",
+  "name": "gather",
+  "title": "Gather",
+  "description": "A glassworks at dusk: molten glass and a finished bowl, traced live in the page.",
+  "edition": 3,
+  "scenes": ["scenes/*.ts"],
+  "bakes": [{ "name": "shop", "run": "node bake.mjs", "outputs": ["web/public/data/**"], "scenes": ["scenes/*.ts"], "doc": "The shop's geometry and the light in it, one layer per source, path-traced." }],
+  "outputs": ["web/public/data/**"],
+  "page": { "build": "npx vite build web", "dist": "web/dist", "entry": "index.html", "run": "npx vite web", "dev": "http://127.0.0.1:4461/" },
+  "daedala": ">=0.1.5"
+}

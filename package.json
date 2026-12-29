@@ -1,0 +1,32 @@
+{
+  "name": "gather",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A glass bowl made from the furnace to the morning sun, and one you make yourself: hot glass simulated and traced live in the browser. Made with Daedala.",
+  "license": "MIT",
+  "homepage": "https://github.com/metavert-io/gather",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "vite web",
+    "build": "vite build web",
+    "test": "node --test test/",
+    "make": "node scripts/make.mjs",
+    "bake": "node bake.mjs",
+    "still": "node scripts/still.mjs",
+    "look": "node scripts/look.mjs",
+    "gestures": "node scripts/gestures.mjs",
+    "turn": "node scripts/turn.mjs",
+    "cuts": "node scripts/cuts.mjs"
+  },
+  "dependencies": {
+    "daedala": "github:metavert-io/daedala#cede4182500344191242f29bffdc4ddd250f0acb",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6",
+    "vite": "7.3.8"
+  }
+}
