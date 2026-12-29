@@ -9,6 +9,9 @@ make your own. Nobody is in it: the tools move by themselves.
 
 https://github.com/user-attachments/assets/2302feab-a8d9-4581-a7dc-9a6afeb84ad5
 
+**See it live** at [demos.metavert.io/gather](https://demos.metavert.io/gather/index.html), in a browser with WebGPU, and more
+about it at [metavert.io/3dweb/gather](https://metavert.io/3dweb/gather).
+
 **The film** takes 2 minutes 17 seconds. The bar at the bottom runs it either way, and dragging looks round.
 **Make your own** hands you the glass: choose from fourteen colours, how finely the glass is crushed, and white rods, copper
 flecks or gold leaf. Then roll it, wind it, blow it and spin it open. The page works out the hot glass while you handle it, so
