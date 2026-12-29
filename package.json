@@ -5,7 +5,7 @@
   "type": "module",
   "description": "A glass bowl made from the furnace to the morning sun, and one you make yourself: hot glass simulated and traced live in the browser. Made with Daedala.",
   "license": "MIT",
-  "homepage": "https://github.com/metavert-io/gather",
+  "homepage": "https://metavert.io/3dweb/gather",
   "engines": {
     "node": ">=22.18"
   },
