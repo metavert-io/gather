@@ -7,6 +7,8 @@ A glass bowl made in front of you, from the furnace to the morning sun, made wit
 in crushed blue glass, striped with white rods, twisted, blown, broken off, spun open and left in the kiln overnight. Then you
 make your own. Nobody is in it: the tools move by themselves.
 
+https://github.com/user-attachments/assets/2302feab-a8d9-4581-a7dc-9a6afeb84ad5
+
 **The film** takes 2 minutes 17 seconds. The bar at the bottom runs it either way, and dragging looks round.
 **Make your own** hands you the glass: choose from fourteen colours, how finely the glass is crushed, and white rods, copper
 flecks or gold leaf. Then roll it, wind it, blow it and spin it open. The page works out the hot glass while you handle it, so
